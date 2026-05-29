@@ -141,7 +141,7 @@ tasks.jar {
         val date = git.exec(providers, "show", "-s", "--format=%ci", gitHash).get().trim()
         val gitBranch = git.exec(providers, "rev-parse", "--abbrev-ref", "HEAD").get().trim()
         attributes(
-            "Main-Class" to "org.bukkit.craftbukkit.Main",
+            "Main-Class" to "net.minecraft.server.Main",
             "Implementation-Title" to "Polonium Server",
             "Implementation-Version" to implementationVersion,
             "Implementation-Vendor" to date,
@@ -239,26 +239,26 @@ tasks.registerRunTask("runDevServer") {
 tasks.registerRunTask("runBundler") {
     description = "Spin up a test server from the Mojang mapped bundler jar"
     classpath(tasks.createMojmapBundlerJar.flatMap { it.outputZip })
-    mainClass.set(null as String?)
+    mainClass.set("net.minecraft.server.Main")
 }
 tasks.registerRunTask("runReobfBundler") {
     description = "Spin up a test server from the reobf bundler jar"
     classpath(tasks.createReobfBundlerJar.flatMap { it.outputZip })
-    mainClass.set(null as String?)
+    mainClass.set("net.minecraft.server.Main")
 }
 tasks.registerRunTask("runPaperclip") {
     description = "Spin up a test server from the Mojang mapped Paperclip jar"
     classpath(tasks.createMojmapPaperclipJar.flatMap { it.outputZip })
-    mainClass.set(null as String?)
+    mainClass.set("net.minecraft.server.Main")
 }
 tasks.registerRunTask("runReobfPaperclip") {
     description = "Spin up a test server from the reobf Paperclip jar"
     classpath(tasks.createReobfPaperclipJar.flatMap { it.outputZip })
-    mainClass.set(null as String?)
+    mainClass.set("net.minecraft.server.Main")
 }
 
 fill {
-    project("paper")
+    project("polonium")
     versionFamily(paperweight.minecraftVersion.map { it.split(".", "-").takeWhile { part -> part.toIntOrNull() != null }.take(2).joinToString(".") })
     version(paperweight.minecraftVersion)
 

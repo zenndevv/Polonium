@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zenntet <airkraftvideos@gmail.com>
+Date: Fri, 29 May 2026 15:40:35 -0500
+Subject: [PATCH] Server-Brand
+
+
+diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
+index 9a0546454c2fb2e50b131d0555fb80fbe7d53e0b..d6fcf3fae06151d64bb9a051d03ac53731ed45a4 100644
+--- a/net/minecraft/server/MinecraftServer.java
++++ b/net/minecraft/server/MinecraftServer.java
+@@ -182,6 +182,7 @@ import net.minecraft.world.level.storage.WorldData;
+ import net.minecraft.world.phys.Vec2;
+ import net.minecraft.world.phys.Vec3;
+ import net.minecraft.world.scores.ScoreboardSaveData;
++import net.zenntet.polonium.ServerBranding;
+ import org.jspecify.annotations.Nullable;
+ import org.slf4j.Logger;
+ 
+@@ -1252,7 +1253,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+ 
+     @DontObfuscate
+     public String getServerModName() {
+-        return "vanilla";
++        return ServerBranding.serverBrandName + "(v" + ServerBranding.serverVersion + " - " + ServerBranding.serverDevelopmentPhase.toUpperCase() + ")";
+     }
+ 
+     public SystemReport fillSystemReport(SystemReport systemReport) {
