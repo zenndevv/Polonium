@@ -1,0 +1,19 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zenntet <airkraftvideos@gmail.com>
+Date: Fri, 29 May 2026 15:46:45 -0500
+Subject: [PATCH] ServerBrand
+
+
+diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
+index d6fcf3fae06151d64bb9a051d03ac53731ed45a4..da136673e3d727944825b4b666f0fc478754b986 100644
+--- a/net/minecraft/server/MinecraftServer.java
++++ b/net/minecraft/server/MinecraftServer.java
+@@ -1253,7 +1253,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+ 
+     @DontObfuscate
+     public String getServerModName() {
+-        return ServerBranding.serverBrandName + "(v" + ServerBranding.serverVersion + " - " + ServerBranding.serverDevelopmentPhase.toUpperCase() + ")";
++        return ServerBranding.serverBrandName + " (v" + ServerBranding.serverVersion + " - " + ServerBranding.serverDevelopmentPhase.toUpperCase() + ")";
+     }
+ 
+     public SystemReport fillSystemReport(SystemReport systemReport) {
